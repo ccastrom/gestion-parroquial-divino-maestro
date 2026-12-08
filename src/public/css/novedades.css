@@ -1,0 +1,20 @@
+/* Ventana de novedades — prefijo nv- */
+.nv-ventana { border: 0; border-radius: 14px; overflow: hidden; }
+
+.nv-cabecera { display: flex; align-items: center; gap: 14px; padding: 18px 22px; background: #212529; color: #fff; }
+.nv-icono { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #ffc107; color: #212529; }
+.nv-titulo { margin: 0; font-weight: 600; }
+.nv-subtitulo { margin: 0; font-size: .85rem; opacity: .7; }
+
+.nv-cuerpo { padding: 22px; }
+.nv-novedad + .nv-novedad { margin-top: 22px; padding-top: 22px; border-top: 1px solid #dee2e6; }
+.nv-nombre { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.nv-resumen { color: #495057; margin: 0; }
+
+.nv-secuencia { display: flex; justify-content: center; align-items: baseline; gap: 12px; margin: 20px 0; font-size: 1.25rem; font-weight: 700; }
+.nv-flecha { color: #adb5bd; font-weight: 400; }
+.nv-destacado { border-bottom: 4px solid #ffc107; }
+
+.nv-puntos { list-style: none; margin: 0; padding: 0; }
+.nv-puntos li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.nv-puntos svg { flex: none; color: #b38600; }

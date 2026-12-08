@@ -9,6 +9,7 @@ app.set('views', path.join(__dirname, 'views'));
 const { etiquetaTramite, ordenTramite } = require('./constants/numero_negocio');
 app.locals.etiquetaTramite = etiquetaTramite;
 app.locals.ordenTramite = ordenTramite;
+app.locals.novedades = require('./constants/novedades').NOVEDADES;
 const personasRoutes= require('./routes/api/personas.routes');
 const tramitesRoutes= require('./routes/api/tramites.routes');
 const webRoutes= require('./routes/web.routes');

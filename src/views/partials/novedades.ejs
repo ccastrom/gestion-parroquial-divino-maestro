@@ -1,0 +1,60 @@
+<link href="/css/novedades.css" rel="stylesheet">
+<div class="modal fade" id="modalNovedades" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+     aria-labelledby="tituloNovedades"
+     data-ultima="<%= novedades.length ? novedades[0].id : 0 %>" data-auto="<%= paginaActual === 'calendario' %>">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content nv-ventana">
+      <div class="nv-cabecera">
+        <span class="nv-icono" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/>
+          </svg>
+        </span>
+        <div>
+          <h5 class="nv-titulo" id="tituloNovedades">Novedades del sistema</h5>
+          <p class="nv-subtitulo">Lo que cambió desde la última vez</p>
+        </div>
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body nv-cuerpo">
+        <%
+          // Escapa el texto y recién después convierte **palabra** en negrita
+          var resaltar = function(texto) {
+            return String(texto)
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+              .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+          };
+          var iconos = {
+            calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+            carpeta:    '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+            campana:    '<path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/>',
+            impresora:  '<path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/>'
+          };
+        %>
+        <% novedades.forEach(function(novedad) { %>
+          <section class="nv-novedad">
+            <h6 class="nv-nombre"><%= novedad.titulo %></h6>
+            <p class="nv-resumen"><%- resaltar(novedad.resumen) %></p>
+            <% if (novedad.secuencia) { %>
+              <div class="nv-secuencia">
+                <% novedad.secuencia.forEach(function(valor, i) { %>
+                  <% if (i > 0) { %><span class="nv-flecha" aria-hidden="true">&rarr;</span><% } %>
+                  <span class="<%= i === novedad.secuencia.length - 1 ? 'nv-destacado' : '' %>"><%= valor %></span>
+                <% }); %>
+              </div>
+            <% } %>
+            <ul class="nv-puntos">
+              <% (novedad.puntos || []).forEach(function(punto) { %>
+                <li>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%- iconos[punto.icono] %></svg>
+                  <span><%- resaltar(punto.texto) %></span>
+                </li>
+              <% }); %>
+            </ul>
+          </section>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/novedades.js" defer></script>
