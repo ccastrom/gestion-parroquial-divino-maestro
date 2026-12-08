@@ -1,3 +1,4 @@
+const { etiquetaTramite } = require('../constants/numero_negocio');
 const { Persona, Participacion, Tramite } = require('../models');
 const { ROLES_VALIDOS } = require('../constants/roles_Participantes');
 const { formatFecha } = require('../constants/fechas');
@@ -71,7 +72,7 @@ const obtenerPerfilParticipante= async(id)=>{
     include: [
       {
         model: Tramite,
-        attributes: ['id', 'fecha_bautismo'],
+        attributes: ['id', 'numero_negocio_anual', 'fecha_bautismo'],
         include: [{
           model: Participacion,
           as: 'participacion',
@@ -92,10 +93,11 @@ const obtenerPerfilParticipante= async(id)=>{
       const bautizado = p.Tramite.participacion[0]?.Persona;
       return {
         tramite: p.Tramite.id,
+        numero: etiquetaTramite(p.Tramite),
         rol: p.rol,
         detalle: bautizado
           ? `Bautismo de ${bautizado.nombre} ${bautizado.apellido}`
-          : `Trámite #${p.Tramite.id}`,
+          : `Trámite #${etiquetaTramite(p.Tramite)}`,
         fecha: formatFecha(p.Tramite.fecha_bautismo)
       };
     })

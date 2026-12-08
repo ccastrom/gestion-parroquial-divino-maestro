@@ -39,7 +39,7 @@
       var p = getBautizado(t);
       return {
         id:              t.id,
-        title:           p ? p.nombre + ' ' + p.apellido : 'Reserva #' + t.id,
+        title:           p ? p.nombre + ' ' + p.apellido : 'Reserva #' + etiquetaTramite(t),
         start:           t.fecha_bautismo,
         url:             '/web/tramites/' + t.id,
         backgroundColor: getColor(t),

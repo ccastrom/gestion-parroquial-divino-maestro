@@ -45,6 +45,7 @@ CREATE TABLE tramite (
   fecha_eliminacion DATETIME NULL DEFAULT NULL,
   id_fk_reunion_pre_bautizo INT NULL,
   es_historico BOOLEAN NOT NULL DEFAULT FALSE,
+  numero_negocio_anual INT NULL,
   FOREIGN KEY (id_fk_reunion_pre_bautizo) REFERENCES reunion_prebaustizmal (id)
 );
 

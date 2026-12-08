@@ -6,6 +6,9 @@ const app= express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+const { etiquetaTramite, ordenTramite } = require('./constants/numero_negocio');
+app.locals.etiquetaTramite = etiquetaTramite;
+app.locals.ordenTramite = ordenTramite;
 const personasRoutes= require('./routes/api/personas.routes');
 const tramitesRoutes= require('./routes/api/tramites.routes');
 const webRoutes= require('./routes/web.routes');

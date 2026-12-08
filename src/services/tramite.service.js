@@ -7,6 +7,7 @@ const { obtenerPersonaPorId, crearPersona } = require("./persona.service");
 const { crearReunionPreBautizo, actualizarReunionPreBautizoPorId, obtenerReunionPreBautizoPorId } = require("./reunion_pre_bautizo.service.js");
 const { crearDocumento, obtenerDocumentoParticipacion, obtenerDocumentoPorId, actualizarDocumento } = require("./documento.service.js");
 const participacionService = require('./participacion.service');
+const { PRIMER_ANIO_NUMERO_NEGOCIO } = require('../constants/numero_negocio');
 
 const validarFechaNoPasada = (fecha) => {
   const hoy = new Date().toISOString().split('T')[0];
@@ -18,9 +19,32 @@ const validarFechaNoPasada = (fecha) => {
   }
 };
 
+
+const resolverNumeroNegocio = async (tramite, fechaElegida) => {
+  const anioDelFormulario = new Date(fechaElegida).getUTCFullYear();
+  const anioEnBaseDeDatos = tramite.fecha_bautismo ? new Date(tramite.fecha_bautismo).getUTCFullYear() : null;
+
+  if (tramite.numero_negocio_anual && anioDelFormulario === anioEnBaseDeDatos) return tramite.numero_negocio_anual;
+  if (anioDelFormulario < PRIMER_ANIO_NUMERO_NEGOCIO) return null;
+
+  
+  const ultimoNumeroDelAnio = await Tramite.max('numero_negocio_anual', {
+    where: {
+      fecha_bautismo: {
+        [Op.gte]: new Date(Date.UTC(anioDelFormulario, 0, 1)),
+        [Op.lt]: new Date(Date.UTC(anioDelFormulario + 1, 0, 1)),
+      },
+    },
+  });
+  return (ultimoNumeroDelAnio || 0) + 1;
+};
+
 const crearTramite = async (datos = {}) => {
-  if (datos.fecha_bautismo) validarFechaNoPasada(datos.fecha_bautismo);
-  return await Tramite.create(datos);
+  if (!datos.fecha_bautismo) return await Tramite.create(datos);
+
+  validarFechaNoPasada(datos.fecha_bautismo);
+  const numero_negocio_anual = await resolverNumeroNegocio({}, datos.fecha_bautismo);
+  return await Tramite.create({ ...datos, numero_negocio_anual });
 };
 
 const obtenerTramites = async () => {
@@ -57,7 +81,7 @@ const obtenerTramitesEliminados = async () => {
 const obtenerTramitesParaCalendario = async () => {
   return await Tramite.findAll({
     where: { fecha_eliminacion: null, es_historico: false },
-    attributes: ['id', 'fecha_bautismo', 'estado', 'fecha_ingreso'],
+    attributes: ['id', 'numero_negocio_anual', 'fecha_bautismo', 'estado', 'fecha_ingreso'],
     include: [{
       model: Participacion,
       as: 'participacion',
@@ -200,6 +224,7 @@ const modificarTramite = async (id, tramiteDatos) => {
   tramite.estado = tramiteDatos.estado;
   if (tramiteDatos.fecha_bautismo) {
     validarFechaNoPasada(tramiteDatos.fecha_bautismo);
+    tramite.numero_negocio_anual = await resolverNumeroNegocio(tramite, tramiteDatos.fecha_bautismo);
     tramite.fecha_bautismo = tramiteDatos.fecha_bautismo;
   }
   await tramite.save();

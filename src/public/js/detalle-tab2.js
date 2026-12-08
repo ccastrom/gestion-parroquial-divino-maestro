@@ -105,7 +105,7 @@ const mostrarPerfil = (persona, perfil) => {
   } else {
     html += `<div class="mt-2">Participaciones previas:</div><ul class="mb-0 mt-1">`;
     partes.forEach(t => {
-      html += `<li><a href="/web/tramites/${t.tramite}" target="_blank">Trámite #${t.tramite}</a> — ${t.rol} · ${t.detalle} (${t.fecha})</li>`;
+      html += `<li><a href="/web/tramites/${t.tramite}" target="_blank">Trámite #${t.numero}</a> — ${t.rol} · ${t.detalle} (${t.fecha})</li>`;
     });
     html += `</ul>`;
   }
