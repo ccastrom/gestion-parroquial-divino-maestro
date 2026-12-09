@@ -39,7 +39,13 @@ var calendar = new FullCalendar.Calendar(document.getElementById('calendario'), 
 
     var fechaISO = ev.startStr ? ev.startStr.substring(0, 10) : '';
     document.getElementById('modalEventoFecha').value = fechaISO;
-    document.getElementById('modalEventoFecha').setAttribute('min', new Date().toISOString().split('T')[0]);
+    // La ventana se reutiliza: el mínimo se pone o se quita según el evento
+    var hoy = new Date().toISOString().split('T')[0];
+    if (!fechaISO || fechaISO >= hoy) {
+      document.getElementById('modalEventoFecha').setAttribute('min', hoy);
+    } else {
+      document.getElementById('modalEventoFecha').removeAttribute('min');
+    }
     document.getElementById('modalEventoHora').value = props.hora || '';
 
     new bootstrap.Modal(document.getElementById('modalEvento')).show();

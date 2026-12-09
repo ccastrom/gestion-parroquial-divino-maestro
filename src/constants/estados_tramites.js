@@ -12,6 +12,13 @@ const ESTADOS_TRAMITE = {
     Bautizo_Cancelado: 'Bautizo cancelado',
 };
 
+// Trámites que ya no cambian de estado solos (ej: al completar la reunión)
+const ESTADOS_CERRADOS = [
+    ESTADOS_TRAMITE.Bautizo_Finalizado_Con_Éxito,
+    ESTADOS_TRAMITE.Bautizo_Derivado_A_Otra_Parroquia,
+    ESTADOS_TRAMITE.Bautizo_Cancelado,
+];
+
 const ESTADOS_REUNION = {
     Reunion_Pre_Bautizo_Creada: ESTADOS_TRAMITE.Reunion_Pre_Bautizo_Creada,
     Reunion_Pre_Bautizo_Asignada: ESTADOS_TRAMITE.Reunion_Pre_Bautizo_Asignada,
@@ -51,6 +58,7 @@ module.exports = {
     ESTADOS_TRAMITE,
     ESTADOS_REUNION,
     ESTADOS_DOCUMENTO,
+    ESTADOS_CERRADOS,
     validarEstadoTramite,
     validarEstadoReunion,
     validarEstadoDocumento,

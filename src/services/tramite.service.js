@@ -1,13 +1,15 @@
 const sequelize = require("../config/database.js");
 const { Op } = require('sequelize');
 const { Tramite, Reunion_prebautizmal, Participacion, Persona } = require("../models");
-const { ESTADOS_VALIDOS, validarEstadoTramite, validarEstadoReunion, validarEstadoDocumento } = require("../constants/estados_tramites");
+const { ESTADOS_VALIDOS, ESTADOS_CERRADOS, validarEstadoTramite, validarEstadoReunion, validarEstadoDocumento } = require("../constants/estados_tramites");
 const { ROLES_VALIDOS, ROLES_UNICOS, validarRol } = require("../constants/roles_Participantes");
 const { obtenerPersonaPorId, crearPersona } = require("./persona.service");
 const { crearReunionPreBautizo, actualizarReunionPreBautizoPorId, obtenerReunionPreBautizoPorId } = require("./reunion_pre_bautizo.service.js");
 const { crearDocumento, obtenerDocumentoParticipacion, obtenerDocumentoPorId, actualizarDocumento } = require("./documento.service.js");
 const participacionService = require('./participacion.service');
 const { PRIMER_ANIO_NUMERO_NEGOCIO } = require('../constants/numero_negocio');
+
+const diaDe = (fecha) => fecha ? new Date(fecha).toISOString().split('T')[0] : null;
 
 const validarFechaNoPasada = (fecha) => {
   const hoy = new Date().toISOString().split('T')[0];
@@ -187,10 +189,12 @@ const completarReunion = async (idTramite) => {
       { estado: ESTADOS_VALIDOS.Reunion_Pre_Bautizo_Completada },
       { where: { id: reunion.id }, transaction }
     );
-    await Tramite.update(
-      { estado: ESTADOS_VALIDOS.Reunion_Pre_Bautizo_Completada },
-      { where: { id: idTramite }, transaction }
-    );
+    if (!ESTADOS_CERRADOS.includes(tramite.estado)) {
+      await Tramite.update(
+        { estado: ESTADOS_VALIDOS.Reunion_Pre_Bautizo_Completada },
+        { where: { id: idTramite }, transaction }
+      );
+    }
     await transaction.commit();
   } catch (error) {
     await transaction.rollback();
@@ -223,7 +227,9 @@ const modificarTramite = async (id, tramiteDatos) => {
   const tramite = await obtenerTramitePorId(id);
   tramite.estado = tramiteDatos.estado;
   if (tramiteDatos.fecha_bautismo) {
-    validarFechaNoPasada(tramiteDatos.fecha_bautismo);
+    if (diaDe(tramiteDatos.fecha_bautismo) !== diaDe(tramite.fecha_bautismo)) {
+      validarFechaNoPasada(tramiteDatos.fecha_bautismo);
+    }
     tramite.numero_negocio_anual = await resolverNumeroNegocio(tramite, tramiteDatos.fecha_bautismo);
     tramite.fecha_bautismo = tramiteDatos.fecha_bautismo;
   }
