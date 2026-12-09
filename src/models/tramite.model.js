@@ -31,6 +31,10 @@ const Tramite = sequelize.define(
         allowNull: false,
         defaultValue: false,
     },
+    numero_negocio_anual: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
     id_fk_reunion_pre_bautizo: {
       type: DataTypes.INTEGER,
       allowNull: true,

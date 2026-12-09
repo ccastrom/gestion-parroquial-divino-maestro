@@ -1,6 +1,10 @@
 var inputFechaBautismo = document.querySelector('#modalEditarEstado input[name="fecha_bautismo"]');
 if (inputFechaBautismo) {
-  inputFechaBautismo.setAttribute('min', new Date().toISOString().split('T')[0]);
+  // Con una fecha ya pasada no se exige mínimo, para poder guardar sin cambiarla
+  var hoy = new Date().toISOString().split('T')[0];
+  if (!inputFechaBautismo.value || inputFechaBautismo.value >= hoy) {
+    inputFechaBautismo.setAttribute('min', hoy);
+  }
 }
 
 // Tab 1: mostrar/ocultar RUT y fecha según rol

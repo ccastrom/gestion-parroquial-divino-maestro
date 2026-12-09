@@ -31,7 +31,7 @@
     <table class="table" id="tablaTramites">
       <thead>
         <tr>
-          <th>ID</th>
+          <th>N°</th>
           <th>Bautizado</th>
           <th>Fecha ingreso</th>
           <th>Estado</th>
@@ -49,7 +49,7 @@
             if (_fbHora === '00:00') _fbHora = null;
           %>
           <tr>
-              <td><%= item.id %></td>
+              <td data-order="<%= ordenTramite(item) %>"><%= etiquetaTramite(item) %></td>
               <td><%= bautizado ? bautizado.nombre + ' ' + bautizado.apellido : '—' %></td>
               <td><%= item.fecha_ingreso ? item.fecha_ingreso.split('-').reverse().join('-') : '—' %></td>
               <td><%= item.estado %></td>
@@ -81,7 +81,7 @@
               <table class="table table-hover mb-0" id="tablaArchivadosData">
                 <thead class="table-light">
                   <tr>
-                    <th>ID</th>
+                    <th>N°</th>
                     <th>Bautizado</th>
                     <th>Estado</th>
                     <th>Eliminado</th>
@@ -93,7 +93,7 @@
                     <% var bautizado = item.participacion && item.participacion[0] ? item.participacion[0].Persona : null; %>
                     <% var fechaElim = new Date(item.fecha_eliminacion).toISOString().split('T')[0].split('-').reverse().join('-'); %>
                     <tr class="text-muted">
-                      <td><%= item.id %></td>
+                      <td data-order="<%= ordenTramite(item) %>"><%= etiquetaTramite(item) %></td>
                       <td><%= bautizado ? bautizado.nombre + ' ' + bautizado.apellido : '—' %></td>
                       <td><%= item.estado || '—' %></td>
                       <td><small><%= fechaElim %></small></td>
